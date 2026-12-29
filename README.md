@@ -1,92 +1,47 @@
-# 🛍️ Ultimate Clothing Store Ecosystem
+# Clothing store · Laravel API, React dashboard and Flutter app
 
-A comprehensive, professional-grade e-commerce solution featuring a robust **Laravel API**, a dynamic **React/Vite Web Dashboard**, and a sleek **Flutter Mobile Application**.
+A shopping app and an administration dashboard share one Laravel API. Customers browse products and build a cart in Flutter. Store staff work with products and orders in the React dashboard.
 
-[![Laravel](https://img.shields.io/badge/Backend-Laravel%2011-red?style=for-the-badge&logo=laravel)](https://laravel.com)
-[![React](https://img.shields.io/badge/Web-React%2018-blue?style=for-the-badge&logo=react)](https://reactjs.org)
-[![Flutter](https://img.shields.io/badge/Mobile-Flutter-02569B?style=for-the-badge&logo=flutter)](https://flutter.dev)
-[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
+## Follow a product across the stack
 
----
+| Layer | Entry point | What to inspect |
+| --- | --- | --- |
+| Laravel 11 API | [API routes](backend/routes/api.php) | Public product and category reads, protected management operations and order routes |
+| React and Vite | [Dashboard services](frontend-web/src/services) | How the dashboard requests data and submits changes |
+| Flutter | [Mobile entry point](frontend-mobile/lib/main.dart) and [screens](frontend-mobile/lib/screens) | The catalog, product details and cart experience |
 
-## 🚀 Overview
+## Run locally
 
-This project is a full-stack ecosystem designed for modern clothing retail. It provides a seamless experience for both customers (via Mobile App) and administrators (via Web Dashboard), all powered by a high-performance RESTful API.
+Use PHP 8.2+, Composer, Node.js, npm and Flutter. Start each component in its own terminal from the repository root. Use a new local database with test data.
 
-### ✨ Key Features
+### API
 
-- **Backend (Laravel):**
-  - Secure JWT Authentication.
-  - Advanced Order Management & Lifecycle.
-  - Inventory & Category Tracking.
-  - Real-time Notifications via Firebase.
-- **Web Dashboard (React + Vite):**
-  - Premium UI with Shadcn/UI & Tailwind CSS.
-  - Real-time Sales Analytics.
-  - Product & Inventory Management.
-  - User & Role Management.
-- **Mobile App (Flutter):**
-  - Smooth, Native UI/UX.
-  - Firebase Integration for Auth & Messaging.
-  - Dynamic Product Catalog & Search.
-  - Real-time Order Tracking.
-
----
-
-## 🏗️ Architecture
-
-```mermaid
-graph TD
-    A[Flutter Mobile App] -->|REST API| B(Laravel Backend)
-    C[React Web Dashboard] -->|REST API| B
-    B --> D[(PostgreSQL/MySQL)]
-    B --> E[Firebase Cloud Messaging]
-    B --> F[Storage/S3]
-```
-
----
-
-## 📂 Project Structure
-
-```text
-.
-├── backend/             # Laravel 11 API
-├── frontend-web/        # React + Vite Dashboard
-├── frontend-mobile/     # Flutter Mobile Application
-├── docs/                # Documentation & API Specs
-├── scripts/             # Maintenance & Utility Scripts
-└── LICENSE              # MIT License
-```
-
----
-
-## 🛠️ Quick Start
-
-### 1. Backend Setup
 ```bash
 cd backend
 composer install
 cp .env.example .env
 php artisan key:generate
-php artisan migrate --seed
-php artisan serve
 ```
 
-### 2. Web Dashboard Setup
+Configure the database in the local `.env`, then run `php artisan migrate` and `php artisan serve`. Use a disposable environment if you choose to load seed data.
+
+### Dashboard
+
 ```bash
 cd frontend-web
 npm install
 npm run dev
 ```
 
-### 3. Mobile App Setup
+### Mobile app
+
 ```bash
 cd frontend-mobile
 flutter pub get
 flutter run
 ```
 
----
+Point both clients at the same development API. On a physical phone, the loopback address refers to the phone itself. Use a reachable development host. Test with a sample item and compare its title and price across the dashboard and mobile catalog.
 
 ## 📸 Gallery
 
@@ -103,7 +58,7 @@ flutter run
 ### 💻 Web Dashboard
 
 ![Main Dashboard](docs/img/web_dashboard.png)
-*Main Dashboard - Real-time Analytics & Management*
+*Dashboard overview*
 
 ![Order Management](docs/img/order-web.png)
 *Order Management System*
@@ -117,6 +72,3 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 ## 📄 License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-<p align="center">Made with ❤️ for the Developer Community</p>
