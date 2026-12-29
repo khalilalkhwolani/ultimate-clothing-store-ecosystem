@@ -2,6 +2,10 @@
 
 A shopping app and an administration dashboard share one Laravel API. Customers browse products and build a cart in Flutter. Store staff work with products and orders in the React dashboard.
 
+![React sales dashboard alongside the Flutter catalog and cart](docs/previews/storefront.webp)
+
+[Open the dashboard](docs/img/web_dashboard.png) · [Browse the catalog](docs/img/mobile_home.png) · [Review the cart](docs/img/mobile_cart.png)
+
 ## Follow a product across the stack
 
 | Layer | Entry point | What to inspect |
@@ -47,9 +51,9 @@ Point both clients at the same development API. On a physical phone, the loopbac
 
 ### 📱 Mobile Application
 
-| Home Screen | Product Details | Shopping Cart | Products Grid |
+| Home Screen | Product listing | Shopping Cart | Products Grid |
 |-------------|-----------------|---------------|---------------|
-| ![Home Screen](docs/img/mobile_home.png) | ![Product Details](docs/img/mobile_product.png) | ![Shopping Cart](docs/img/mobile_cart.png) | ![Products Grid](docs/img/products.jpg) |
+| ![Home Screen](docs/img/mobile_home.png) | ![Product listing](docs/img/mobile_product.png) | ![Shopping Cart](docs/img/mobile_cart.png) | ![Products Grid](docs/img/products.jpg) |
 
 | Login Screen | Signup Screen | Chat Feature | Multi-language |
 |--------------|---------------|--------------|----------------|
